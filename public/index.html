@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>4 Cards Online</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">🂠 4 Cards</div>
+    <div class="status">
+        <div class="pill">Room: <span id="roomLabel">—</span></div>
+        <div class="pill">Phase: <span id="phaseLabel">—</span></div>
+        <div class="pill">Turn: <span id="turnLabel">—</span></div>
+        <div class="pill">Deck: <span id="deckLabel">—</span></div>
+        <div class="pill">Discard: <span id="discardLabel">—</span></div>
+    </div>
+</header>
+
+<main class="layout">
+    <section class="panel">
+        <h2>Join / Create</h2>
+
+        <div class="row">
+            <label>Your name</label>
+            <input id="name" placeholder="Joelle" />
+        </div>
+
+        <div class="row gap">
+            <button id="createRoom">Create room</button>
+            <button id="copyRoom" disabled>Copy room code</button>
+        </div>
+
+        <div class="row">
+            <label>Room code</label>
+            <input id="roomCode" placeholder="ABCDE" />
+        </div>
+
+        <div class="row gap">
+            <button id="joinRoom">Join room</button>
+            <button id="startGame" disabled>Start game (host)</button>
+        </div>
+
+        <hr/>
+
+        <h2>Actions</h2>
+        <div id="message" class="message">—</div>
+
+        <div class="actions">
+            <button id="peekStart" disabled>Peek (start)</button>
+            <button id="tryMatch" disabled>Try match discard</button>
+            <button id="callGame" disabled>Call game</button>
+
+            <div class="spacer"></div>
+
+            <button id="draw" disabled>Draw</button>
+            <button id="discardDrawn" disabled>Discard drawn</button>
+        </div>
+
+        <div class="drawn">
+            <div class="label">Drawn card</div>
+            <div id="drawnCard" class="drawnCard">—</div>
+        </div>
+
+        <div class="specials">
+            <button id="use7" disabled>Use 7 (peek yours)</button>
+            <button id="use8" disabled>Use 8 (peek opponent)</button>
+            <button id="useJ" disabled>Use J (swap with opponent)</button>
+        </div>
+
+        <div id="toast" class="toast hidden"></div>
+    </section>
+
+    <section class="table">
+        <div class="players">
+            <div class="playerBox">
+                <div class="playerHeader">
+                    <div class="playerName" id="oppName">Opponent</div>
+                    <div class="small" id="oppCount">Cards: —</div>
+                </div>
+                <div class="hand" id="oppHand"></div>
+            </div>
+
+            <div class="centerArea">
+                <div class="pile">
+                    <div class="pileTitle">Discard</div>
+                    <div class="pileCard" id="discardBig">—</div>
+                </div>
+                <div class="vs">VS</div>
+                <div class="pile">
+                    <div class="pileTitle">Deck</div>
+                    <div class="pileCard back">🂠</div>
+                </div>
+            </div>
+
+            <div class="playerBox">
+                <div class="playerHeader">
+                    <div class="playerName" id="meName">You</div>
+                    <div class="small" id="meCount">Cards: —</div>
+                </div>
+                <div class="hand" id="myHand"></div>
+                <div class="hint">Tip: click one of your 4 slots to swap the drawn card into that position.</div>
+            </div>
+        </div>
+
+        <div id="finish" class="finish hidden"></div>
+    </section>
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
